@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
+	engine "figma-engine/engine/normalize"
 	"figma-engine/engine/parser"
 	"figma-engine/engine/renderer"
 	"figma-engine/storage"
@@ -36,9 +37,12 @@ func main() {
 			panic(err)
 		}
 
+		engine.NormalizeSVG(svg)
+
 		html := renderer.RenderHTML(svg)
 
-		outputName := file.Name()[:len(file.Name())-4]
+		name := file.Name()
+		outputName := name[:len(name)-len(filepath.Ext(name))]
 
 		err = storage.SaveOutput(outputName, html)
 		if err != nil {

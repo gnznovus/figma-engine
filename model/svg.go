@@ -22,10 +22,14 @@ type Text struct {
 }
 
 type Tspan struct {
+	X     string `xml:"x,attr"`
+	Y     string `xml:"y,attr"`
 	Value string `xml:",chardata"`
 }
 
 type Rect struct {
+	X      string `xml:"x,attr"`
+	Y      string `xml:"y,attr"`
 	Width  string `xml:"width,attr"`
 	Height string `xml:"height,attr"`
 }
