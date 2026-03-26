@@ -1,4 +1,4 @@
-package engine
+package normalize
 
 import (
 	"figma-engine/model"
@@ -10,7 +10,9 @@ func NormalizeGroup(g *model.Group) {
 	g.ID = sanitizeID(g.ID)
 
 	for i := range g.Texts {
-		g.Texts[i].Tspan.Value = strings.TrimSpace(g.Texts[i].Tspan.Value)
+		for j := range g.Texts[i].Tspans {
+			g.Texts[i].Tspans[j].Value = strings.TrimSpace(g.Texts[i].Tspans[j].Value)
+		}
 	}
 
 	var cleaned []model.Group

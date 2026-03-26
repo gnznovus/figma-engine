@@ -1,54 +1,95 @@
 <!DOCTYPE html>
 <html>
-<body>
+<head>
+<style>
+.figma-page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #111111;
+}
+.figma-root {
+  position: relative;
+  overflow: hidden;
+}
+.figma-group {
+  position: absolute;
+  inset: 0;
+}
+.figma-text {
+  position: absolute;
+  margin: 0;
+  white-space: pre-line;
+}
+.figma-rect {
+  position: absolute;
+  box-sizing: border-box;
+}
+.figma-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+</style>
+</head>
+<body class="figma-page">
+<div id="figma-root" class="figma-root" style="width:1920px; height:1099px">
 
-<div id="frame-254" style="position:relative;">
-  <div id="frame-26" style="position:relative;">
-    <div id="hero-head" style="position:relative;">
-      <div id="frame-14" style="position:relative;">
-        <p style="position:absolute; left:665.925px; top:677.628px;">document or URL. Experience a stunning, futuristic design that boosts productivity.</p>
-        <div id="frame-19" style="position:relative;">
-          <p style="position:absolute; left:882px; top:336.926px;">Promptverse AI</p>
-          <p style="position:absolute; left:649.26px; top:561.012px;">Produce & Automate.</p>
+<div class="figma-group" id="frame-254">
+  <div style="clip-path:url(#clip0_1_39)" class="figma-group" id="frame-26">
+    <div id="hero-head" class="figma-group">
+      <div class="figma-group" id="frame-14">
+        <p class="figma-text" style="left:607.074px; top:calc(621.628px - 12.800px); line-height:28.000px; color:white; opacity:0.6; font-family:Manrope; font-size:16px; letter-spacing:-0.018em">Welcome to PromptVerse. Effortlessly create content, explore endless prompts, and stay ahead with<br>real-time trends. Automate emails, social media, and more while our AI extracts knowledge from any<br>document or URL. Experience a stunning, futuristic design that boosts productivity.</p>
+        <div class="figma-group" id="frame-19">
+          <p class="figma-text" style="left:882px; top:calc(336.926px - 17.600px); line-height:1.2; color:white; font-family:Manrope; font-size:22px; font-weight:600; letter-spacing:-0.018em">Promptverse AI</p>
+          <p class="figma-text" style="left:726.401px; top:calc(413.012px - 51.200px); line-height:74.000px; color:white; font-family:Manrope; font-size:64px; font-weight:500; letter-spacing:-0.01em">Find Inspiration.<br>Create, Generate,<br>Produce &amp; Automate.</p>
         </div>
       </div>
-      <div id="frame-12" style="position:relative;">
-        <div id="button" style="position:relative;">
-          <div style="position:absolute; left:754.2px; top:734.2px; width:232.6px; height:50.6px;"></div>
-          <div id="frame-1" style="position:relative;">
-            <p style="position:absolute; left:787.695px; top:764.1px;">Start Generating</p>
+      <div id="frame-12" class="figma-group">
+        <div class="figma-group" id="button">
+          <div style="left:754.2px; top:734.2px; width:232.6px; height:50.6px; border-color:white; border-width:1.4px; border-style:solid; border-radius:25.3px" class="figma-rect"></div>
+          <div class="figma-group" id="frame-1" style="clip-path:url(#clip1_1_39)">
+            <p class="figma-text" style="left:787.695px; top:calc(764.100px - 12.800px); line-height:1.2; color:white; font-family:Poppins; font-size:16px; font-weight:500; letter-spacing:0em">Start Generating</p>
           </div>
         </div>
-        <div id="button_2" style="position:relative;">
-          <p style="position:absolute; left:1049.88px; top:765.1px;">Download</p>
-          <div style="position:absolute; left:1015.5px; top:733.5px; width:150px; height:52px;"></div>
+        <div class="figma-group" id="button_2">
+          <div class="figma-rect" style="left:1015.5px; top:733.5px; width:150px; height:52px; background:white; border-radius:26px"></div>
+          <p class="figma-text" style="left:1049.88px; top:calc(765.100px - 12.800px); line-height:1.2; color:black; font-family:Poppins; font-size:16px; font-weight:500; letter-spacing:0em">Download</p>
         </div>
       </div>
     </div>
   </div>
-  <div id="frame" style="position:relative;">
-    <div id="frame-18" style="position:relative;">
-      <div id="header" style="position:relative;">
-        <div id="frame-3" style="position:relative;">
-          <div id="nav-bar" style="position:relative;">
-            <p style="position:absolute; left:306.164px; top:57.4px;">About</p>
-            <p style="position:absolute; left:372.035px; top:57.4px;">Technologies</p>
-            <p style="position:absolute; left:488.498px; top:57.4px;">Products</p>
-            <p style="position:absolute; left:574.387px; top:57.4px;">Discover</p>
+  <div class="figma-group" id="frame">
+    <svg class="figma-path" aria-hidden="true" viewBox="0 0 1920 1099"><path fill-opacity="0.01" d="M0 0H1920V105H0V0Z" fill="#050505"></path></svg>
+    <svg viewBox="0 0 1920 1099" class="figma-path" aria-hidden="true"><path fill="white" fill-opacity="0.2" d="M1920 105V104H0V105V106H1920V105Z"></path></svg>
+    <div class="figma-group" id="frame-18">
+      <div class="figma-group" id="header">
+        <div id="frame-3" class="figma-group">
+          <div class="figma-group" id="nav-bar">
+            <p class="figma-text" style="left:306.164px; top:calc(57.400px - 11.200px); line-height:1.2; color:white; font-family:Poppins; font-size:14px; letter-spacing:0em">About</p>
+            <p class="figma-text" style="left:372.035px; top:calc(57.400px - 11.200px); line-height:1.2; color:white; font-family:Poppins; font-size:14px; letter-spacing:0em">Technologies</p>
+            <p class="figma-text" style="left:488.498px; top:calc(57.400px - 11.200px); line-height:1.2; color:white; font-family:Poppins; font-size:14px; letter-spacing:0em">Products</p>
+            <p class="figma-text" style="left:574.387px; top:calc(57.400px - 11.200px); line-height:1.2; color:white; font-family:Poppins; font-size:14px; letter-spacing:0em">Discover</p>
           </div>
-          <div id="logo" style="position:relative;">
-            <div id="frame-27" style="position:relative;">
-              <p style="position:absolute; left:862.106px; top:60.926px;">Promptverse</p>
-              <p style="position:absolute; left:999.116px; top:60.2px;">AI</p>
+          <div class="figma-group" id="logo">
+            <svg class="figma-path" aria-hidden="true" viewBox="0 0 1920 1099"><path fill="white" d="M831.5 37.125C827.422 37.125 823.512 38.7449 820.628 41.6282C817.745 44.5116 816.125 48.4223 816.125 52.5C816.125 56.5777 817.745 60.4884 820.628 63.3718C823.512 66.2551 827.422 67.875 831.5 67.875C835.578 67.875 839.488 66.2551 842.372 63.3718C845.255 60.4884 846.875 56.5777 846.875 52.5C846.875 48.4223 845.255 44.5116 842.372 41.6282C839.488 38.7449 835.578 37.125 831.5 37.125ZM840.035 53.385C839.846 53.6339 839.584 53.8174 839.285 53.91L836.87 54.72C836.132 54.9722 835.46 55.3875 834.905 55.935C834.353 56.4871 833.937 57.1598 833.69 57.9L832.865 60.315C832.754 60.5873 832.573 60.8254 832.34 61.005C832.091 61.1854 831.792 61.2849 831.485 61.29C831.176 61.2945 830.875 61.1941 830.63 61.005C830.381 60.8259 830.192 60.5746 830.09 60.285L829.295 57.87C829.048 57.1272 828.63 56.4526 828.075 55.9004C827.521 55.3481 826.844 54.9336 826.1 54.69L823.7 53.895C823.41 53.7929 823.159 53.6045 822.98 53.355C822.793 53.1094 822.693 52.8087 822.695 52.5C822.697 52.1874 822.797 51.8832 822.98 51.63C823.152 51.3869 823.4 51.2075 823.685 51.12L826.1 50.31C826.847 50.0572 827.528 49.6423 828.095 49.095C828.65 48.534 829.065 47.85 829.31 47.1L830.12 44.73C830.21 44.4462 830.382 44.1956 830.615 44.01C830.854 43.808 831.157 43.6965 831.47 43.695C831.768 43.6899 832.06 43.7734 832.31 43.935C832.574 44.0991 832.775 44.3475 832.88 44.64L833.69 47.085C833.942 47.8395 834.362 48.5265 834.92 49.095C835.484 49.6392 836.159 50.0539 836.9 50.31L839.315 51.15C839.602 51.2415 839.85 51.4263 840.02 51.675C840.195 51.9258 840.289 52.2241 840.29 52.53C840.289 52.833 840.2 53.13 840.035 53.385Z"></path></svg>
+            <div class="figma-group" id="frame-27">
+              <p style="left:862.106px; top:calc(60.926px - 17.600px); line-height:1.2; color:white; font-family:Manrope; font-size:22px; font-weight:500; letter-spacing:0em" class="figma-text">Promptverse</p>
+              <p class="figma-text" style="left:999.116px; top:calc(60.200px - 17.600px); line-height:1.2; color:white; font-family:Poppins; font-size:22px; letter-spacing:0em">AI</p>
             </div>
           </div>
-          <div id="nav-bar_2" style="position:relative;">
-            <p style="position:absolute; left:1202.07px; top:57.4px;">Team</p>
-            <p style="position:absolute; left:1266.22px; top:57.4px;">Pricing</p>
-            <p style="position:absolute; left:1337.29px; top:57.4px;">Buy Premium</p>
-            <div id="button_3" style="position:relative;">
-              <p style="position:absolute; left:1488.19px; top:58.1px;">Get Started</p>
-              <div style="position:absolute; left:1454px; top:26.5px; width:160px; height:52px;"></div>
+          <div class="figma-group" id="nav-bar_2">
+            <p class="figma-text" style="left:1202.07px; top:calc(57.400px - 11.200px); line-height:1.2; color:white; font-family:Poppins; font-size:14px; letter-spacing:0em">Team</p>
+            <p class="figma-text" style="left:1266.22px; top:calc(57.400px - 11.200px); line-height:1.2; color:white; font-family:Poppins; font-size:14px; letter-spacing:0em">Pricing</p>
+            <p class="figma-text" style="left:1337.29px; top:calc(57.400px - 11.200px); line-height:1.2; color:white; font-family:Poppins; font-size:14px; letter-spacing:0em">Buy Premium</p>
+            <div class="figma-group" id="button_3">
+              <div class="figma-rect" style="left:1454px; top:26.5px; width:160px; height:52px; background:white; border-radius:26px"></div>
+              <p class="figma-text" style="left:1488.19px; top:calc(58.100px - 12.800px); line-height:1.2; color:black; font-family:Poppins; font-size:16px; font-weight:500; letter-spacing:0em">Get Started</p>
             </div>
           </div>
         </div>
@@ -57,5 +98,6 @@
   </div>
 </div>
 
+</div>
 </body>
 </html>

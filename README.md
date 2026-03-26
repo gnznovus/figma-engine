@@ -1,134 +1,128 @@
 # Figma Engine (Prototype)
 
-A prototype engine that parses SVG exports from Figma and converts them into a basic HTML structure.
+A Go prototype that parses SVG exports from Figma and converts their structure into simplified HTML.
 
-The goal of this prototype is to explore a structured pipeline for transforming design assets into renderable web markup using Go.
+The goal of this project is to validate a design-to-markup pipeline and produce visually recognizable output, not a production-ready or pixel-perfect Figma-to-HTML engine.
 
-This project focuses on the **core parsing and rendering pipeline**, not visual fidelity.
+## Overview
 
----
+This engine takes SVG files from `storage/INPUT`, parses them into a Go model, normalizes the structure, renders HTML with shared CSS plus per-node inline styles, and then moves the original SVG into `storage/PROCESSED`.
 
-# Overview
-
-The engine reads an SVG file exported from Figma, parses its structure, and generates a simplified HTML representation.
-
-Current pipeline:
-
-```
-INPUT
-  ↓
-SVG Parser
-  ↓
-Tag Mapper
-  ↓
-HTML Renderer
-  ↓
-OUTPUT
-  ↓
-Move SVG → PROCESSED
+```mermaid
+flowchart TD
+    A[storage/INPUT/*.svg] --> B[SVG Parser]
+    B --> C[Normalizer]
+    C --> D[Tag Mapper]
+    D --> E[HTML Renderer]
+    E --> F[storage/OUTPUT/*.html]
+    A --> G[Move Original]
+    G --> H[storage/PROCESSED/*_P.svg]
 ```
 
-This prototype validates the feasibility of building a modular design-to-markup transformation engine.
+## Current Capabilities
 
----
+- parse SVG files exported from Figma
+- build a nested group/text/rect/path model
+- normalize IDs and trim text content
+- remove empty groups from the working tree
+- render shared CSS plus per-node inline styles
+- preserve basic canvas sizing, text styling, rect fills, and decorative path elements
+- support `--dry-run` so the same input file can be rendered repeatedly during development
+- move processed source files out of the input queue
 
-# Current Capabilities
-
-* Parse SVG files exported from Figma
-* Extract hierarchical structure
-* Map SVG nodes to internal representation
-* Render simplified HTML output
-* Maintain a modular pipeline architecture
-
-The current implementation focuses on **structural translation**, not style accuracy.
-
----
+The current implementation focuses on structural translation with basic visual fidelity, not full frontend fidelity or responsive behavior.
 
 ## Project Structure
 
-```
+```text
 figma-engine/
-
-INPUT/
-OUTPUT/
-PROCESSED/
-
-parser/
-  svg_parser.go
-
-mapper/
-  tag_mapper.go
-
-renderer/
-  html_renderer.go
-
-main.go
-go.mod
+  engine/
+    engine.go
+    mapper/
+    normalize/
+    parser/
+    renderer/
+  model/
+  storage/
+    INPUT/
+    OUTPUT/
+    PROCESSED/
+  main.go
+  go.mod
 ```
 
-### INPUT
-
-Directory for incoming SVG files to be processed by the engine.
-
-### OUTPUT
-
-Generated HTML files produced by the rendering pipeline.
-
-### PROCESSED
-
-Stores SVG files that have already been processed to avoid duplicate runs.
-
-### parser
-
-Responsible for reading SVG data and constructing the internal node representation.
-
-### mapper
-
-Handles mapping logic between SVG elements and internal tag definitions.
-
-### renderer
-
-Transforms the mapped structure into HTML output.
-
-### main.go
-
-Entry point that orchestrates the full pipeline from input parsing to HTML rendering.
-
----
-
-# Running the Prototype
+## Run
 
 Requirements:
 
-* Go 1.20+
+- Go 1.22+
 
-Run the engine:
+Run the prototype:
 
+```bash
+go run .
 ```
-go run main.go
+
+The engine will process any `.svg` files in `storage/INPUT`.
+
+Useful flags:
+
+```bash
+go run . --dry-run
+go run . --input-dir storage/INPUT --output-dir storage/OUTPUT --dry-run
 ```
 
-The program will read the sample SVG from the INPUT directory and generate HTML output based on the parsed structure.
+Flags:
 
----
+- `--input-dir`
+  - directory containing source SVG files
+- `--output-dir`
+  - directory where rendered HTML files are written
+- `--processed-dir`
+  - directory where processed SVG files are moved
+- `--dry-run`
+  - renders HTML output without moving the source SVG files
 
-# Design Goals
+## Test
 
-This prototype was built to validate several architectural ideas:
+```bash
+go test ./...
+```
 
-* Modular parsing pipeline
-* Separation between parsing and rendering
-* Extensible mapping layer
-* Simple transformation engine written in Go
+## Sample Files
 
-The current focus is **pipeline correctness**, not production-ready rendering.
+- [Frame 254.svg](storage/INPUT/Frame%20254.svg)
+  - sample Figma-exported input used to exercise the prototype
+- [Frame 254.html](storage/OUTPUT/Frame%20254.html)
+  - current rendered HTML output from the sample input
 
----
+These files stay in the repo as a concrete before/after example of the pipeline.
 
-# Status
+## Design Notes
+
+This prototype keeps the pipeline intentionally simple:
+
+- XML parsing is mapped directly into Go structs
+- normalization is a separate pass over the parsed tree
+- rendering is isolated from parsing logic
+- file movement/output is handled outside the renderer
+
+That separation is the main value of the project. The output HTML is intentionally simple and debug-friendly.
+
+## Non-Goals
+
+- pixel-perfect Figma reproduction
+- responsive layout generation
+- full SVG feature support
+- production-ready frontend output
+- standalone CSS extraction or component generation
+
+## Status
 
 Prototype stage.
 
-The project currently validates the end-to-end pipeline from SVG input to HTML generation.
+This repo demonstrates the pipeline design and a working end-to-end conversion flow. It produces output that is visually closer to the source design than a bare structural export, but it still stops well short of a production-ready Figma-to-HTML engine.
 
-Further work may expand the rendering accuracy, layout handling, and style translation.
+## License
+
+This project is released under a custom non-commercial attribution license. See [LICENSE](LICENSE).

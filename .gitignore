@@ -8,6 +8,7 @@
 # build folders
 /bin/
 /build/
+/.gocache/
 
 # Go test
 *.test

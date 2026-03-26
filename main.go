@@ -1,59 +1,26 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
-	"path/filepath"
 
-	engine "figma-engine/engine/normalize"
-	"figma-engine/engine/parser"
-	"figma-engine/engine/renderer"
-	"figma-engine/storage"
+	"figma-engine/engine"
 )
 
 func main() {
-
 	fmt.Println("Figma Engine Prototype Start")
 
-	inputDir := "storage/INPUT"
+	options := engine.DefaultOptions()
 
-	files, err := os.ReadDir(inputDir)
-	if err != nil {
-		panic(err)
-	}
+	flag.StringVar(&options.InputDir, "input-dir", options.InputDir, "Directory containing SVG files to process")
+	flag.StringVar(&options.OutputDir, "output-dir", options.OutputDir, "Directory where rendered HTML files are written")
+	flag.StringVar(&options.ProcessedDir, "processed-dir", options.ProcessedDir, "Directory where processed SVG files are moved")
+	flag.BoolVar(&options.DryRun, "dry-run", false, "Render HTML output without moving source SVG files")
+	flag.Parse()
 
-	for _, file := range files {
-
-		if filepath.Ext(file.Name()) != ".svg" {
-			continue
-		}
-
-		fullPath := filepath.Join(inputDir, file.Name())
-
-		fmt.Println("Processing:", file.Name())
-
-		svg, err := parser.ParseSVG(fullPath)
-		if err != nil {
-			panic(err)
-		}
-
-		engine.NormalizeSVG(svg)
-
-		html := renderer.RenderHTML(svg)
-
-		name := file.Name()
-		outputName := name[:len(name)-len(filepath.Ext(name))]
-
-		err = storage.SaveOutput(outputName, html)
-		if err != nil {
-			panic(err)
-		}
-
-		err = storage.MoveToProcessed(fullPath)
-		if err != nil {
-			panic(err)
-		}
-
-		fmt.Println("Done:", file.Name())
+	if err := engine.RunWithOptions(options); err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
 	}
 }

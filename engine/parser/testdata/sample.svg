@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <g id="Frame 1">
+    <text id="Greeting">
+      <tspan x="10" y="20">Hello Parser</tspan>
+    </text>
+    <g id="Nested Group">
+      <rect x="0" y="0" width="100" height="50"></rect>
+    </g>
+  </g>
+</svg>
